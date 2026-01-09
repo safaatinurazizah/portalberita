@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Berita SMKN 8 Jember</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fa;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #003366;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+      }
+
+      .menu li {
+        position: relative;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 8px 12px;
+        display: block;
+      }
+
+      .menu li:hover > a {
+        background: #0055aa;
+        border-radius: 5px;
+      }
+
+      /* Dropdown */
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #0094d8;
+        min-width: 220px;
+        border-radius: 0 0 6px 6px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .dropdown li a {
+        padding: 10px 15px;
+        color: white;
+        font-size: 14px;
+      }
+
+      .dropdown li a:hover {
+        background: #7354d0;
+      }
+
+      .menu li:hover .dropdown {
+        display: block;
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 50px;
+        background: linear-gradient(to right, #e75353, #db55b9);
+        color: white;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      /* Berita */
+      .news-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .news-card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+
+      .news-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .news-card h3 {
+        margin: 0 0 10px;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 15px;
+        background: #7f5cd8;
+        color: white;
+        margin-top: 30px;
+      }
+
+      /* Tombol login di pojok */
+      .login-btn {
+        background: #db5764;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+
+      .login-btn:hover {
+        background: #df5d73;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <h1>SMKN 8 JEMBER</h1>
+      <ul class="menu">
+        <li><a href="#">Beranda</a></li>
+        <li>
+          <a href="#">Konsentrasi Keahlian ▼</a>
+          <ul class="dropdown">
+            <li><a href="#">Teknik Sepeda Motor</a></li>
+            <li><a href="#">Teknik Kendaraan Ringan</a></li>
+            <li><a href="#">Agribisnis Tanaman Pangan & Hortikultura</a></li>
+            <li><a href="#">Agribisnis Perbenihan Tanaman</a></li>
+            <li><a href="#">Desain Komunikasi Visual</a></li>
+            <li><a href="#">Teknik Komputer & Jaringan</a></li>
+            <li><a href="#">Rekayasa Perangkat Lunak</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Ekstrakurikuler ▼</a>
+          <ul class="dropdown">
+            <li><a href="#">PRAMUKA REGULER</a></li>
+            <li><a href="#">FUTSAL</a></li>
+            <li><a href="#">BOLA VOLI</a></li>
+            <li><a href="#">PENCAK ORGANISASI</a></li>
+            <li><a href="#">PSH “TERATAT”</a></li>
+            <li><a href="#">BULU TANGKIS</a></li>
+            <li><a href="#">PADUAN SUARA</a></li>
+            <li><a href="#">PENJAGA MASJID</a></li>
+            <li><a href="#">HADRAH</a></li>
+            <li><a href="#">UKS dan PMR</a></li>
+            <li><a href="#">PASKIBRA</a></li>
+            <li><a href="#">SEPAK BOLA</a></li>
+            <li><a href="#">SENI TARI</a></li>
+            <li><a href="#">AEROMODELLING</a></li>
+            <li><a href="#">BAHASA ASING</a></li>
+            <li><a href="#">PRAMUKA WAJIB</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">Hubungi Kami</a></li>
+
+        <li><a href="login.html" class="login-btn">Login</a></li>
+      </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h2>Berita Terkini & Terpercaya</h2>
+      <p>Temukan informasi terbaru dari berbagai bidang setiap hari.</p>
+    </section>
+
+    <!-- Berita -->
+    <main class="news-container" id="news">
+      <div class="news-card">
+        <h3>Selamat Purna Tugas kepada Bapak H. Kudohri</h3>
+        <p>
+          Selamat memasuki masa pensiun, Bapak H. Kudohri. Kami segenap keluarga
+          besar SMKN 8 Jember mengucapkan terima kasih atas dedikasi selama ini.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>2 Siswa ATPH Meraih Beasiswa Petani Muda</h3>
+        <p>
+          Prestasi membanggakan diraih siswa SMKN 8 Jember jurusan Agribisnis
+          Tanaman Pangan dan Hortikultura.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>2 Siswi Program ADEM Berhasil</h3>
+        <p>
+          Selamat untuk dua siswi program ADEM yang berhasil menorehkan prestasi
+          tingkat nasional.
+        </p>
+      </div>
+      <!-- Tambahan 3 berita baru -->
+      <div class="news-card">
+        <h3>Lomba LKS Tingkat Provinsi</h3>
+        <p>
+          Siswa SMKN 8 Jember berhasil meraih juara 1 dalam lomba LKS tingkat
+          Provinsi Jawa Timur.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>
+          Siswa RPL Berhasil Lolos Seleksi Beasiswa Chinese Government
+          Scholarship Tahun 2025
+        </h3>
+        <p>
+          Alhamdulillah puji syukur bahwa salah satu siswa SMKN 8 Jember yang
+          baru saja lulus tahun ini, mendapat sebuah kesempatan untuk dapat
+          melanjutkan pendidikan ke jenjang yang lebih tinggi di negara China.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>
+          Pelaksanaan Live Streaming Dalam Event MTQ 31 Di Kabupaten Jember
+        </h3>
+        <p>
+          SMKN 8 Jember melalui momenta studio baru-baru ini mendapatkan
+          kepercayaan untuk tim pelaksanaan event MTQ ke-31 di kabupaten Jember.
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>© 2025 PortalBerita.id – Dibuat oleh TIM RPL</footer>
+  </body>
+</html>

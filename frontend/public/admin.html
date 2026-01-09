@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal Berita</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: #f3f7fb;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #6eb3d0, #d87ebb);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .logout-btn {
+        background: white;
+        color: #0077cc;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .logout-btn:hover {
+        background: #eaf6ff;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+      }
+
+      .card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+        animation: fadeIn 0.6s ease-in-out;
+      }
+
+      .card h2 {
+        margin-bottom: 1rem;
+        color: #0077cc;
+      }
+
+      input,
+      textarea,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 0.95rem;
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      button {
+        background: #0077cc;
+        border: none;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #005fa3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 119, 204, 0.4);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      table th,
+      table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+
+      table th {
+        background: #f0f8ff;
+        color: #0077cc;
+      }
+
+      .no-data {
+        text-align: center;
+        padding: 1rem;
+        color: #777;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard Admin</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <div class="container">
+      <!-- Form tambah berita -->
+      <div class="card">
+        <h2>Tambah Berita Baru</h2>
+        <input type="text" id="judul" placeholder="Judul Berita" />
+        <textarea id="isi" rows="5" placeholder="Isi berita..."></textarea>
+        <button onclick="tambahBerita()">Posting Berita</button>
+      </div>
+
+      <!-- Daftar berita -->
+      <div class="card">
+        <h2>Daftar Berita</h2>
+        <table id="tabel-berita">
+          <thead>
+            <tr>
+              <th>Judul</th>
+              <th>Isi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="no-data">
+              <td colspan="2">Belum ada berita ditambahkan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function tambahBerita() {
+        const judul = document.getElementById("judul").value;
+        const isi = document.getElementById("isi").value;
+        const tbody = document.querySelector("#tabel-berita tbody");
+
+        if (judul.trim() === "" || isi.trim() === "") {
+          alert("⚠️ Judul dan isi berita wajib diisi!");
+          return;
+        }
+
+        // hapus pesan "Belum ada berita"
+        const noData = document.querySelector(".no-data");
+        if (noData) noData.remove();
+
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${judul}</td><td>${isi}</td>`;
+        tbody.appendChild(row);
+
+        // reset form
+        document.getElementById("judul").value = "";
+        document.getElementById("isi").value = "";
+      }
+
+      function logout() {
+        alert("Anda telah logout.");
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>

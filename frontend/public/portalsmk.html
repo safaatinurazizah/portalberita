@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Berita SMKN 8 Jember</title>
+    <style>
+      html {
+        scroll-behavior: smooth; /* biar scroll halus ke section */
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fa;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #003366;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+      }
+
+      .menu li {
+        position: relative;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 8px 12px;
+        display: block;
+      }
+
+      .menu li:hover > a {
+        background: #0055aa;
+        border-radius: 5px;
+      }
+
+      /* Dropdown */
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #0094d8;
+        min-width: 220px;
+        border-radius: 0 0 6px 6px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .dropdown li a {
+        padding: 10px 15px;
+        color: white;
+        font-size: 14px;
+      }
+
+      .dropdown li a:hover {
+        background: #0077b6;
+      }
+
+      .menu li:hover .dropdown {
+        display: block;
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 50px;
+        background: linear-gradient(to right, #3b82f6, #ec4899);
+        color: white;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      /* Berita */
+      .news-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .news-card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+
+      .news-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .news-card h3 {
+        margin: 0 0 10px;
+      }
+
+      /* Hubungi Kami */
+      .contact-section {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .contact-section h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+      }
+
+      .contact-card {
+        max-width: 600px;
+        margin: 20px auto;
+        background: white;
+        color: black;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        text-align: left;
+      }
+
+      .contact-card label {
+        font-weight: bold;
+      }
+
+      .contact-card input,
+      .contact-card textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      .contact-card button {
+        background: #ff9800;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .contact-card button:hover {
+        background: #e68900;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 15px;
+        background: #003366;
+        color: white;
+        margin-top: 30px;
+      }
+
+      /* Tombol login di pojok */
+      .login-btn {
+        background: #ff9800;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+
+      .login-btn:hover {
+        background: #e68900;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <h1>SMKN 8 JEMBER</h1>
+      <ul class="menu">
+        <li><a href="#">Beranda</a></li>
+        <li>
+          <a href="#">Konsentrasi Keahlian ▼</a>
+          <ul class="dropdown">
+            <li><a href="#">Teknik Sepeda Motor</a></li>
+            <li><a href="#">Teknik Kendaraan Ringan</a></li>
+            <li><a href="#">Agribisnis Tanaman Pangan & Hortikultura</a></li>
+            <li><a href="#">Agribisnis Perbenihan Tanaman</a></li>
+            <li><a href="#">Desain Komunikasi Visual</a></li>
+            <li><a href="#">Teknik Komputer & Jaringan</a></li>
+            <li><a href="#">Rekayasa Perangkat Lunak</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Ekstrakurikuler ▼</a>
+          <ul class="dropdown">
+            <li><a href="#">PRAMUKA REGULER</a></li>
+            <li><a href="#">FUTSAL</a></li>
+            <li><a href="#">BOLA VOLI</a></li>
+            <li><a href="#">PENCAK ORGANISASI</a></li>
+            <li><a href="#">PSH “TERATAT”</a></li>
+            <li><a href="#">BULU TANGKIS</a></li>
+            <li><a href="#">PADUAN SUARA</a></li>
+            <li><a href="#">PENJAGA MASJID</a></li>
+            <li><a href="#">HADRAH</a></li>
+            <li><a href="#">UKS dan PMR</a></li>
+            <li><a href="#">PASKIBRA</a></li>
+            <li><a href="#">SEPAK BOLA</a></li>
+            <li><a href="#">SENI TARI</a></li>
+            <li><a href="#">AEROMODELLING</a></li>
+            <li><a href="#">BAHASA ASING</a></li>
+            <li><a href="#">PRAMUKA WAJIB</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#hubungi">Hubungi Kami</a></li>
+        <li><a href="login.html" class="login-btn">Login</a></li>
+      </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h2>Berita Terkini & Terpercaya</h2>
+      <p>Temukan informasi terbaru dari berbagai bidang setiap hari.</p>
+    </section>
+
+    <!-- Berita -->
+    <main class="news-container" id="news">
+      <div class="news-card">
+        <h3>Selamat Purna Tugas kepada Bapak H. Kudohri</h3>
+        <p>
+          Selamat memasuki masa pensiun, Bapak H. Kudohri. Kami segenap keluarga
+          besar SMKN 8 Jember mengucapkan terima kasih atas dedikasi selama ini.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>2 Siswa ATPH Meraih Beasiswa Petani Muda</h3>
+        <p>
+          Prestasi membanggakan diraih siswa SMKN 8 Jember jurusan Agribisnis
+          Tanaman Pangan dan Hortikultura.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>2 Siswi Program ADEM Berhasil</h3>
+        <p>
+          Selamat untuk dua siswi program ADEM yang berhasil menorehkan prestasi
+          tingkat nasional.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>Lomba LKS Tingkat Provinsi</h3>
+        <p>
+          Siswa SMKN 8 Jember berhasil meraih juara 1 dalam lomba LKS tingkat
+          Provinsi Jawa Timur.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>Siswa RPL Lolos Beasiswa Chinese Government Scholarship</h3>
+        <p>
+          Salah satu siswa SMKN 8 Jember mendapat kesempatan melanjutkan studi
+          ke China.
+        </p>
+      </div>
+      <div class="news-card">
+        <h3>Pelaksanaan Live Streaming Event MTQ 31</h3>
+        <p>
+          SMKN 8 Jember melalui MomentA Studio dipercaya sebagai tim pelaksana
+          event MTQ ke-31 di Jember.
+        </p>
+      </div>
+    </main>
+
+    <!-- Hubungi Kami -->
+    <section class="contact-section" id="hubungi">
+      <h2>Hubungi Kami</h2>
+      <p>
+        Silakan isi form di bawah ini untuk pertanyaan atau informasi lebih
+        lanjut.
+      </p>
+
+      <div class="contact-card">
+        <form>
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama anda" />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="contoh@email.com" />
+
+          <label for="pesan">Pesan</label>
+          <textarea
+            id="pesan"
+            rows="4"
+            placeholder="Tulis pesan anda di sini"
+          ></textarea>
+
+          <button type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>© 2025 PortalBerita.id – Dibuat oleh TIM RPL</footer>
+  </body>
+</html>

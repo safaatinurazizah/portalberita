@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konsentrasi Keahlian</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fa;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #003366;
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+      }
+
+      .menu li {
+        position: relative;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 8px 12px;
+        display: block;
+      }
+
+      .menu li:hover > a {
+        background: #0055aa;
+        border-radius: 5px;
+      }
+
+      /* Dropdown */
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #0094d8;
+        min-width: 220px;
+        border-radius: 0 0 6px 6px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .dropdown li a {
+        padding: 10px 15px;
+        color: white;
+        font-size: 14px;
+      }
+
+      .dropdown li a:hover {
+        background: #0077b6;
+      }
+
+      .menu li:hover .dropdown {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <h1>SMKN 8 JEMBER</h1>
+      <ul class="menu">
+        <li><a href="#">Tentang Kami</a></li>
+        <li>
+          <a href="#">Konsentrasi Keahlian ▼</a>
+          <ul class="dropdown">
+            <li><a href="#">Teknik Sepeda Motor</a></li>
+            <li><a href="#">Teknik Kendaraan Ringan</a></li>
+            <li><a href="#">Agribisnis Tanaman Pangan & Hortikultura</a></li>
+            <li><a href="#">Agribisnis Perbenihan Tanaman</a></li>
+            <li><a href="#">Desain Komunikasi Visual</a></li>
+            <li><a href="#">Teknik Komputer & Jaringan</a></li>
+            <li><a href="#">Rekayasa Perangkat Lunak</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>
